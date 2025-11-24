@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Grupo 20 SIW</title>
+
+    <!--META-->
+    <meta name="viewport" content="width=device-width initial-scale=1.0">
+
+    <!--FONTS-->
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
+    <!--CSS-->
+    <link rel="stylesheet" type="text/css" href="css/grid.css">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" type="text/css" href="css/menu.css">
+    <link rel="stylesheet" type="text/css" href="css/responsive.css">
+    <link rel="stylesheet" type="text/css" href="css/animate.css">
+    <!--JS-->
+
+</head>
+
+<body>
+<header>
+    <div class="container">
+        <nav id="topmenu">
+            <ul>
+                <li><button id="register-btn">Register</button></li>
+                <li><button id="login-btn">Login</button></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div id="last-update"></div>
+
+<section id="listados">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4">
+                <h3>Videogames</h3>
+                <input type="text" id="search-name" placeholder="Name of the videogame">
+                <input type="date" id="search-date" placeholder="Released before">
+                <input type="number" id="search-rating" placeholder="Rating greater than (0-100)..." min="0" max="100">
+                <button onclick="buscarJuegos()">Search</button>
+                <ul id="games-list"></ul>
+            </div>
+            <div class="col-lg-4">
+                <h3>Developer Companies</h3>
+                <input type="text" id="search-companies" placeholder="Name of the company">
+                <button onclick="buscarCompanias()">Search</button>
+                <ul id="companies-list"></ul>
+            </div>
+            <div class="col-lg-4">
+                <h3>Games by genres</h3>
+                <input type="text" id="search-genres" placeholder="Name of the genre">
+                <button onclick="buscarGeneros()">Search</button>
+                <ul id="genres-list"></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contenedor del modal -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="close-modal">&times;</span>
+
+        <!-- Formulario de Registro -->
+        <div id="register-form" class="form-section">
+            <h2>Register</h2>
+            <form id="registerForm">
+                <label for="register-username">User:</label>
+                <input type="text" id="register-username" name="username" required>
+                <label for="register-password">Password:</label>
+                <input type="password" id="register-password" name="password" required>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+
+        <!-- Formulario de Inicio de Sesión -->
+        <div id="login-form" class="form-section">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <label for="login-username">Username:</label>
+                <input type="text" id="login-username" name="username" required>
+                <label for="login-password">Password:</label>
+                <input type="password" id="login-password" name="password" required>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function buscarJuegos() {
+
+        var gameName = document.getElementById("search-name").value;
+        var releaseDate = document.getElementById("search-date").value;
+        var rating = document.getElementById("search-rating").value;
+
+        var xhr = new XMLHttpRequest();
+        var url = "https://webalumnos.tlm.unavarra.es:10820/final/index.php?route=juegos&gameName=" + gameName + "&gameReleaseDate=" + releaseDate + "&gameRating=" + rating;
+        console.log("AJAX REQUEST: " + url);
+        xhr.open("GET", url, true);
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                var response = xhr.responseText;
+                var gamesList = document.getElementById("games-list");
+                gamesList.innerHTML = response;
+            } else {
+                console.error("Error en la solicitud AJAX: " + xhr.status);
+                document.getElementById("games-list").innerHTML = "Error en la carga de datos" + xhr.status;
+            }
+        };
+        xhr.send();
+        console.log("AJAX REQUEST SENT TO SEARCH GAMES");
+    }
+
+    function actualizarFecha() {
+        var xhr = new XMLHttpRequest();
+        var url = "https://webalumnos.tlm.unavarra.es:10820/final/index.php?route=actualizarFecha";
+        console.log("AJAX REQUEST: " + url);
+        xhr.open("GET", url, true);
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                document.getElementById("last-update").innerHTML = xhr.responseText;;
+            } else {
+                console.error("Error en la solicitud AJAX: " + xhr.status);
+                document.getElementById("last-update").innerHTML = "Error en la carga de datos" + xhr.status;
+            }
+        };
+        xhr.send();
+        console.log("AJAX REQUEST SENT TO UPDATE DATE");
+    }
+
+    function buscarCompanias() {
+        var companyName = document.getElementById("search-companies").value;
+
+        var xhr = new XMLHttpRequest();
+        var url = "https://webalumnos.tlm.unavarra.es:10820/final/index.php?route=companias&companyName=" + companyName;
+        console.log("AJAX REQUEST: " + url);
+        xhr.open("GET", url, true);
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                var response = xhr.responseText;
+                var companiesList = document.getElementById("companies-list");
+                companiesList.innerHTML = response;
+            } else {
+                console.error("Error en la solicitud AJAX: " + xhr.status);
+                document.getElementById("companies-list").innerHTML = "Error en la carga de datos" + xhr.status;
+            }
+        };
+        xhr.send();
+        console.log("AJAX REQUEST SENT TO SEARCH COMPANIES");
+    }
+
+    function buscarGeneros () {
+        var genreName = document.getElementById("search-genres").value;
+
+        var xhr = new XMLHttpRequest();
+        var url = "https://webalumnos.tlm.unavarra.es:10820/final/index.php?route=generos&genreName=" + genreName;
+        console.log("AJAX REQUEST: " + url);
+        xhr.open("GET", url, true);
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                var response = xhr.responseText;
+                var genresList = document.getElementById("genres-list");
+                genresList.innerHTML = response;
+            } else {
+                console.error("Error en la solicitud AJAX: " + xhr.status);
+                document.getElementById("genres-list").innerHTML = "Error en la carga de datos" + xhr.status;
+            }
+        };
+        xhr.send();
+        console.log("AJAX REQUEST SENT TO SEARCH GENRES");
+    }
+
+    window.onload = function () {
+        actualizarFecha();
+        buscarJuegos();
+        buscarCompanias();
+        buscarGeneros();
+
+        document.addEventListener("click", function (event) {
+            if (event.target.classList.contains("game-summary")) {
+                event.target.classList.toggle("expanded");
+            }
+        });
+
+        document.getElementById('register-btn').addEventListener('click', function () {
+            console.log("Boton de registro pulsado");
+            document.getElementById('modal').style.display = 'block';
+            document.getElementById('register-form').style.display = 'block';
+            document.getElementById('login-form').style.display = 'none';
+        });
+
+        document.getElementById('login-btn').addEventListener('click', function () {
+            document.getElementById('modal').style.display = 'block';
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('register-form').style.display = 'none';
+        });
+
+        document.getElementById('close-modal').addEventListener('click', function () {
+            document.getElementById('modal').style.display = 'none';
+        });
+
+
+        document.getElementById('registerForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            var username = document.getElementById('register-username').value;
+            var password = document.getElementById('register-password').value;
+
+            var xhr = new XMLHttpRequest();
+            var url = "https://webalumnos.tlm.unavarra.es:10820/final/index.php?route=register&username=" + username + "&password=" + password;
+            xhr.open('POST', url, true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onload = function() {
+                if (xhr.status === 200) {
+                    alert('Registro exitoso');
+                    document.getElementById('register-form').style.display = 'none';
+                } else {
+                    alert('Error en el registro');
+                }
+            };
+            xhr.send('username=' + encodeURIComponent(username) + '&password=' + encodeURIComponent(password));
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            var username = document.getElementById('login-username').value;
+            var password = document.getElementById('login-password').value;
+
+            var xhr = new XMLHttpRequest();
+            var url = "https://webalumnos.tlm.unavarra.es:10820/final/index.php?route=login&username=" + username + "&password=" + password;
+            xhr.open('POST', url, true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onload = function() {
+                if (xhr.status === 200) {
+                    alert('Inicio de sesión exitoso');
+                    document.getElementById('login-form').style.display = 'none';
+                } else {
+                    alert('Error en el inicio de sesión');
+                }
+            };
+            xhr.send('username=' + encodeURIComponent(username) + '&password=' + encodeURIComponent(password));
+        });
+    }
+
+
+</script>
+</body>
+</html>
+
+

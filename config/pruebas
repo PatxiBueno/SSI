@@ -1,0 +1,29 @@
+
+
+/*
+curl -X POST "https://id.twitch.tv/oauth2/token?client_id=75gqktt614vqhs1gmbel7k6mx316fk&client_secret=knqj7gxueu8cwalua4buqwsrukbk4b&grant_type=client_credentials"
+
+// TOKEN
+{"access_token":"jzyjyqin8397r6hb60gdx7c6nq0wp3","expires_in":5038759,"token_type":"bearer"}
+
+
+
+curl 'https://api.igdb.com/v4/games' \
+-d 'fields name; limit 30;' \
+-H 'Client-ID: 75gqktt614vqhs1gmbel7k6mx316fk' \
+-H 'Authorization: Bearer ep58neoanzmzsw669vmew45rbe7dhq' \
+-H 'Accept: application/json'
+
+curl 'https://api.igdb.com/v4/games' -d 'fields name, total_rating, total_rating_count, involved_companies, genres; limit 20; where total_rating_count > 100; sort total_rating desc;' -H 'Client-ID: 75gqktt614vqhs1gmbel7k6mx316fk' -H 'Authorization: Bearer jzyjyqin8397r6hb60gdx7c6nq0wp3' -H 'Accept: application/json'
+
+curl 'https://api.igdb.com/v4/games' -d 'fields name, total_rating, total_rating_count; limit 100; where total_rating_count > 100; sort total_rating_count desc; sort total_rating desc;' -H 'Client-ID: 75gqktt614vqhs1gmbel7k6mx316fk' -H 'Authorization: Bearer ep58neoanzmzsw669vmew45rbe7dhq' -H 'Accept: application/json'
+curl 'https://api.igdb.com/v4/companies' -d 'fields name, parent, start_date; limit 100;' -H 'Client-ID: 75gqktt614vqhs1gmbel7k6mx316fk' -H 'Authorization: Bearer ep58neoanzmzsw669vmew45rbe7dhq' -H 'Accept: application/json'
+*/
+
+curl 'https://api.igdb.com/v4/involved_companies' -d 'fields company, game; where id = (293789, 293788, 293787, 293786) & developer = true;' \
+-H 'Client-ID: 75gqktt614vqhs1gmbel7k6mx316fk' \
+-H 'Authorization: Bearer ep58neoanzmzsw669vmew45rbe7dhq' \
+-H 'Accept: application/json'
+
+curl 'https://api.igdb.com/v4/companies' -d 'fields name, parent, start_date; where id = 1;' -H 'Client-ID: 75gqktt614vqhs1gmbel7k6mx316fk' -H 'Authorization: Bearer ep58neoanzmzsw669vmew45rbe7dhq' -H 'Accept: application/json'
+curl 'https://api.igdb.com/v4/companies' -d 'fields name, parent, start_date; where id = (293789, 293788, 293787, 293786);' -H 'Client-ID: 75gqktt614vqhs1gmbel7k6mx316fk' -H 'Authorization: Bearer ep58neoanzmzsw669vmew45rbe7dhq' -H 'Accept: application/json'

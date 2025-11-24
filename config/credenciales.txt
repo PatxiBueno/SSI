@@ -1,0 +1,16 @@
+/* SERVIDOR WEB */
+
+usuario_servidor: grupo20
+contrasena_servidor: tortuga11
+url_server: http://webalumnos.tlm.unavarra.es:10720
+https_server: https://webalumnos.tlm.unavarra.es:10820
+
+/* phpMyAdmin */
+
+usuario_bbdd: grupo20
+contrasena_bbdd: uob7au6Poo
+
+/* FileZilla */
+
+url_sftp: sftp://webalumnos.tlm.unavarra.es
+puerto: 10700
